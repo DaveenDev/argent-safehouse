@@ -1,0 +1,25 @@
+[package]
+name = "argent-safehouse"
+version = "1.0.0"
+description = "Argent Safehouse desktop shell (Tauri v2): a thin window around the Wire"
+edition = "2021"
+license = "MIT"
+
+# Dependencies allowed by decisions.md 2026-12-03 (ARG-085, R1): tauri v2 crates, single-instance, dialog, opener,
+# notification, and tauri's tray-icon feature. Nothing else.
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

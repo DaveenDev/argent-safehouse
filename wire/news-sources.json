@@ -1,0 +1,11 @@
+[
+  { "name": "BBC World",        "category": "world",    "type": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "weight": 1.0 },
+  { "name": "Guardian World",   "category": "world",    "type": "rss", "url": "https://www.theguardian.com/world/rss", "weight": 1.0 },
+  { "name": "NPR",              "category": "world",    "type": "rss", "url": "https://feeds.npr.org/1001/rss.xml", "weight": 0.9 },
+  { "name": "Ars Technica",     "category": "tech",     "type": "rss", "url": "https://feeds.arstechnica.com/arstechnica/index", "weight": 1.1 },
+  { "name": "The Verge",        "category": "tech",     "type": "atom", "url": "https://www.theverge.com/rss/index.xml", "weight": 1.0 },
+  { "name": "TechCrunch",       "category": "tech",     "type": "rss", "url": "https://techcrunch.com/feed/", "weight": 1.0 },
+  { "name": "Hacker News",      "category": "tech",     "type": "hn",  "url": "https://hacker-news.firebaseio.com/v0/topstories.json", "weight": 1.1 },
+  { "name": "Philippine Inquirer", "category": "local", "type": "rss", "url": "https://newsinfo.inquirer.net/feed", "weight": 1.2 },
+  { "name": "Philstar",         "category": "local",    "type": "rss", "url": "https://www.philstar.com/rss/headlines", "weight": 1.2 }
+]

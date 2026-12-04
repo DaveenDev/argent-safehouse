@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Argent operatives: figure preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #3a4352; color: #b4bac4; font: 13px system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #bar { position: fixed; left: 12px; top: 10px; display: flex; gap: 8px; align-items: center; }
+  button { background: #2b2f36; color: #b08d57; border: 1px solid #4b5563; padding: 4px 10px; cursor: pointer; font: inherit; }
+  #err { position: fixed; left: 12px; bottom: 10px; color: #b08d57; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="bar"><button id="zoom" type="button">Zoom: far</button><span>Handler, Cartographer, Forger, Chameleon, Tracker, Sweeper, Counterintel + a resident</span></div>
+<div id="err" role="status"></div>
+<script type="module">
+import { loadThree } from './render3d.js';
+import { FigureKit, figureTriangleCount } from './figure3d.js';
+import { POSES, applyPose } from './pose.js';
+
+// ?pose=play|type|read|think|talk|idle|walk and optionally &seated=1 poses every figure (default: unposed, as built)
+const qs = new URLSearchParams(location.search);
+const poseKind = qs.get('pose'), poseSeated = qs.get('seated') === '1' ? 1 : 0;
+
+const ents = [
+  { id: 'h', kind: 'handler', type: 'handler' },
+  ...['cartographer', 'forger', 'chameleon', 'tracker', 'sweeper', 'counterintel'].map((t) => ({ id: t, kind: 'op', type: t })),
+  { id: 'r1', kind: 'resident', type: 'staff:tracker', name: 'Ada' },
+];
+try {
+  const T = await loadThree();
+  const canvas = document.getElementById('c');
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+  renderer.shadowMap.enabled = false;
+  const scene = new T.Scene();
+  scene.background = new T.Color('#3a4352');
+  scene.add(new T.HemisphereLight('#d8dde6', '#4b5563', 1.5));
+  const sun = new T.DirectionalLight('#fff4e0', 1.5); sun.position.set(-3, 6, 6); sun.castShadow = false; scene.add(sun);   // one soft key light
+  const floor = new T.Mesh(new T.PlaneGeometry(14, 5), new T.MeshLambertMaterial({ color: '#7a8494' }));
+  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const kit = new FigureKit(T);
+  const figs = ents.map((e, i) => {
+    const f = kit.create(e);
+    f.root.position.x = (i - (ents.length - 1) / 2) * 1.2;
+    scene.add(f.root);
+    return f;
+  });
+  document.getElementById('err').textContent = ents.map((e, i) => `${figs[i].identity.codename} ${figureTriangleCount(figs[i].root)} tris`).join('  |  ');
+  const cam = new T.PerspectiveCamera(35, 1, 0.1, 100);
+  let near = false;
+  const zoom = document.getElementById('zoom');
+  zoom.onclick = () => { near = !near; zoom.textContent = `Zoom: ${near ? 'close' : 'far'}`; };
+  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
+  addEventListener('resize', resize); resize();
+  const clock = new T.Clock();
+  renderer.setAnimationLoop(() => {
+    const t = clock.getElapsedTime();
+    figs.forEach((f, i) => {
+      f.root.rotation.y = poseKind ? 0.5 : t * 0.6 + i * 0.4;
+      if (poseKind && POSES[poseKind]) applyPose(f.joints, POSES[poseKind][poseSeated][0], t, i);
+    });
+    const mid = ((ents.length - 1) / 2) * 1.2;
+    if (near) { const i = Math.floor(t / 4) % ents.length; const x = (i - (ents.length - 1) / 2) * 1.2; cam.position.set(x, 1.3, 2.4); cam.lookAt(x, 0.95, 0); }
+    else { cam.position.set(0, 2.6, mid * 3.1 + 2); cam.lookAt(0, 0.8, 0); }
+    renderer.render(scene, cam);
+  });
+  addEventListener('pagehide', () => { figs.forEach((f) => f.dispose()); kit.dispose(); renderer.dispose(); });
+} catch (e) {
+  document.getElementById('err').textContent = `Preview failed: ${e.message}`;
+}
+</script>
+</body>
+</html>

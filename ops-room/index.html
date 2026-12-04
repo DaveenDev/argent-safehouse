@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>Argent Safehouse · Ops Room</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Ops Room</a>
+  <!-- One row of about 48px (ARG-075): brand mark, the primary navigation inline, then the status cluster on the right. Settings (the gear) ends the nav, next to the status. -->
+  <header class="bar">
+    <div class="brand">
+      <img class="mark" src="brand-mark.png" alt="" width="20" height="20">
+      <h1>ARGENT SAFEHOUSE</h1>
+    </div>
+    <nav id="primary-nav" class="nav" aria-label="Primary">
+      <a data-nav="command" href="#command" aria-current="page">Command</a>
+      <a data-nav="projects" href="#projects">Projects</a>
+      <a data-nav="missions" href="#missions">Missions</a>
+      <a data-nav="agents" href="#agents">Agents</a>
+      <a data-nav="inbox" href="#inbox" aria-label="Inbox">Inbox <span id="nav-inbox-n" class="nav-count" aria-hidden="true" hidden></span></a>
+      <a data-nav="settings" href="#settings" class="nav-gear" title="Settings" aria-label="Settings"><span class="ico" data-icon="gear" aria-hidden="true"></span></a>
+    </nav>
+    <div class="status">
+      <!-- The live region itself stays in the page (a region that is display:none cannot announce); the badge inside shows and hides. -->
+      <span id="clearance-live" class="live-slot" role="status"><span id="clearance" class="badge alert" hidden><span class="ico" data-icon="alert" aria-hidden="true"></span> <b id="clearance-n">0</b> need Clearance</span></span>
+      <span id="conn" class="badge off" role="status" aria-live="polite"><i aria-hidden="true"></i><span>connecting…</span></span>
+      <span id="demo-badge" class="badge demo-badge" role="status" hidden>Demo mode, not live</span>
+      <button id="brief-open" type="button" class="brief-btn" aria-haspopup="dialog" aria-controls="briefing-dlg" aria-expanded="false" aria-label="Briefing" title="Handler briefing: what happened, the current state, blockers and next steps"><span class="ico" data-icon="briefcase" aria-hidden="true"></span><span class="brief-lbl">Briefing</span></button>
+      <span id="clock" class="clock">--:--</span>
+      <button id="tac" type="button" class="tac-btn" title="Tactical Operations Room: the Handler and live operatives around a holographic AI (Esc to leave)" aria-pressed="false" hidden><span class="full">Enter Tactical Operations Room</span><span class="short">Tactical Ops</span></button>
+      <button id="sound" type="button" title="Sound cue when an agent needs Clearance" aria-label="Sound cue when an agent needs Clearance" aria-pressed="false"><span class="ico" data-icon="bell-off" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main class="layout" id="main" tabindex="-1" data-page="command">
+    <section class="office" aria-labelledby="office-h">
+    <!-- Narrow screens only (style.css): Action required is below the fold there, so this link stands above the office. -->
+    <a id="need-link" class="need-link" href="#inbox" hidden></a>
+    <header class="office-head">
+      <h2 id="office-h">Office / Operations</h2>
+      <span id="view" class="seg" role="group" aria-label="Office view">
+        <button type="button" data-view="2d" aria-pressed="false" title="The 2D pixel map">2D</button>
+        <button type="button" data-view="3d" aria-pressed="false" title="The 3D diorama (the pixel agents as sprites)">3D</button>
+        <button type="button" data-view="hd3d" aria-pressed="false" title="HD-3D: a detailed 3D office with low-poly figures; zoom in to faces, double-click an agent for a close-up">HD-3D</button>
+      </span>
+    </header>
+    <div class="stage" aria-label="Ops Room floor" role="group">
+      <canvas id="room" role="img" aria-label="Ops Room floor"></canvas>
+      <canvas id="room3d" role="img" aria-label="Ops Room floor" hidden></canvas>
+      <canvas id="overlay3d" aria-hidden="true" hidden></canvas>
+      <div id="camera" class="camera" role="group" aria-label="3D camera" hidden>
+        <button type="button" data-cam="left" title="Turn left (Q)" aria-label="Turn left"><span class="ico" data-icon="rotate-left" aria-hidden="true"></span></button>
+        <button type="button" data-cam="right" title="Turn right (E)" aria-label="Turn right"><span class="ico" data-icon="rotate-right" aria-hidden="true"></span></button>
+        <button type="button" data-cam="out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+        <button type="button" data-cam="in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+        <button type="button" data-cam="home" title="Reset view (0). Left-drag to pan, right-drag to rotate, wheel to zoom. HD-3D: double-click an agent or press F for a face close-up" aria-label="Reset view"><span class="ico" data-icon="home" aria-hidden="true"></span></button>
+      </div>
+      <div id="tac-hud" class="tac-hud" hidden>
+        <span id="tac-title">TACTICAL OPS ROOM</span>
+        <button id="tac-reset" type="button" title="Reset the camera (0). Hold the right mouse button and drag to rotate"><span class="ico" data-icon="home" aria-hidden="true"></span> <span class="lbl">Reset view</span></button>
+        <button id="tac-deploy-all" type="button" hidden>Dismiss all reported (0)</button>
+        <button id="tac-log-toggle" type="button" aria-controls="tac-log" aria-expanded="true" title="Show or hide the transcript">Transcript</button>
+        <select id="tac-session" aria-label="Session shown in the Tactical Operations Room" hidden></select>
+      </div>
+      <button id="tac-exit" type="button" class="tac-exit" title="Leave the Tactical Ops Room (Esc)" aria-label="Leave the Tactical Ops Room" hidden><span class="ico" data-icon="door" aria-hidden="true"></span></button>
+      <aside id="tac-log" class="tac-log" aria-label="Transcript" hidden>
+        <h2>TRANSCRIPT</h2>
+        <ol id="tac-log-list"></ol>
+      </aside>
+      <form id="tac-composer" class="tac-composer" autocomplete="off" hidden>
+        <label for="tac-input" class="sr-only">Message to the table. Type @ to mention an agent. Send delivers through the Wire inbox, or copies the prompt if that is unavailable.</label>
+        <div id="tac-team" class="team-ctl" aria-label="Team"></div>
+        <div class="tac-field">
+          <ul id="tac-suggest" class="tac-suggest" role="listbox" aria-label="Agents at the table" hidden></ul>
+          <input id="tac-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tac-suggest" maxlength="500" placeholder="Message the table, @ to mention…">
+        </div>
+        <button type="submit" title="Sends your message to the session through the Wire inbox (delivered on its next turn). If the inbox is offline, the prompt is copied instead">Send</button>
+      </form>
+      <div id="tac-toast" class="tac-toast" role="status" aria-live="polite" hidden></div>
+      <div id="tac-copy" class="tac-copy" role="dialog" aria-modal="true" aria-labelledby="tac-copy-h" hidden>
+        <h2 id="tac-copy-h">COPY THIS PROMPT</h2>
+        <textarea id="tac-copy-text" readonly rows="4" aria-label="Prompt to paste into the session"></textarea>
+        <button id="tac-copy-close" type="button">Close</button>
+      </div>
+      <div id="tac-menu" class="tac-pop" role="menu" aria-label="Agent actions" hidden>
+        <button type="button" role="menuitem" data-act="details">Details</button>
+        <button type="button" role="menuitem" data-act="deploy">Dismiss</button>
+      </div>
+      <!-- bottom-left of the map: the mission and agent counts as a chip strip (was the bar under the office), report notices above them -->
+      <div class="stage-report">
+        <div id="stats" class="stats" hidden></div>
+        <p id="dock-notice" class="dock-notice" role="status" hidden></p>
+        <ul id="counts" class="counts" aria-label="Status counts"></ul>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="tip" class="tip" hidden></div>
+      <div id="empty" class="empty" hidden>
+        <h2>The office is quiet.</h2>
+        <p>No sessions on the Wire yet. Start a Claude Code session with the hooks installed, run <code>npm run replay</code>, or press <button id="empty-demo" type="button" class="it-link">▶ Play demo</button> (also under <a href="#settings">Settings, Developer</a>).</p>
+      </div>
+      <div id="stage-toggles" class="stage-toggles" role="group" aria-label="Show or hide panels">
+        <button id="term-toggle" type="button" aria-pressed="false" aria-controls="console" aria-label="Terminal" title="Show the terminal (Ctrl+`)" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6.5 8l-4 3.5M8 12h5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    </section>
+
+    <section id="console" class="console" aria-label="Terminal" hidden>
+      <div class="console-grip" role="separator" aria-orientation="horizontal" aria-label="Resize the terminal" aria-valuemin="120" tabindex="0" title="Drag to resize. Up and Down arrows when focused"></div>
+      <div class="console-head">
+        <div id="console-tabs" class="console-tabs" role="tablist" aria-label="Shells" hidden></div>
+        <button id="console-plus" type="button" class="console-plus" aria-label="New PowerShell tab" title="New PowerShell tab">+</button>
+        <button id="console-closeshell" type="button" class="console-closeshell" hidden>Close shell</button>
+        <button id="console-close" type="button" class="console-close" aria-label="Hide the terminal" title="Hide the terminal (Ctrl+`)">×</button>
+      </div>
+      <div id="console-host" class="console-host" role="tabpanel" hidden></div>
+      <div id="console-empty" class="console-empty">
+        <p>No shells yet. Open PowerShell to run commands next to the Handler.</p>
+        <button id="console-newshell" type="button">+ New shell</button>
+      </div>
+    </section>
+
+    <div id="new-session" class="ns-overlay" hidden>
+      <div id="new-session-card" class="ns-card" role="dialog" aria-modal="true" aria-labelledby="new-session-h">
+        <header class="acc-head">
+          <h2 id="new-session-h">NEW SESSION</h2>
+          <button id="ns-close" type="button" class="acc-close">Close</button>
+        </header>
+        <div class="ns-body">
+          <section aria-labelledby="ns-recent-h">
+            <h3 id="ns-recent-h" class="ns-h">Recent folders</h3>
+            <p id="ns-recent-note" class="ns-sub" role="status"></p>
+            <ul id="ns-recent" class="ns-list" aria-label="Recent folders"></ul>
+          </section>
+          <section aria-labelledby="ns-new-h">
+            <h3 id="ns-new-h" class="ns-h">New folder</h3>
+            <p class="ns-sub">Open a terminal in the folder and run:</p>
+            <div class="acc-cmd"><span>Run</span><code aria-label="The argent command">argent</code><button type="button" data-copy="argent" aria-label="Copy the argent command">Copy</button></div>
+            <div id="ns-fallback" hidden></div>
+            <p id="ns-why" class="ns-sub"></p>
+          </section>
+          <section>
+            <button id="ns-typed-btn" type="button" class="it-link">or type the full path</button>
+            <form id="ns-typed" class="add-form" hidden>
+              <label for="ns-typed-input">Project folder (full path)</label>
+              <div class="add-row"><input id="ns-typed-input" type="text" autocomplete="off" spellcheck="false" maxlength="1024" aria-describedby="ns-typed-error"><button id="ns-typed-go" type="submit">Add</button></div>
+              <p id="ns-typed-error" class="add-warn" role="status"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <aside id="side" class="panel" aria-label="Side panel">
+      <div id="side-grip" class="side-grip" role="separator" aria-orientation="vertical" aria-label="Resize the side panel" tabindex="0" title="Drag to resize. Left and Right arrows when focused"></div>
+      <div id="console-banner" class="console-banner" role="alert" hidden><span></span><button type="button">Reload</button></div>
+      <div class="side-tabs" role="tablist" aria-label="Side panel">
+        <button id="side-tab-chat" class="side-tab" type="button" role="tab" data-tab="chat" aria-selected="true" aria-controls="pane-chat"><span id="chat-tab-dot" class="console-dot" aria-hidden="true"></span>Comms Hub<span id="chat-tab-sr" class="sr-only"></span><span id="chat-tab-issues" class="tab-count" hidden></span></button>
+        <button id="side-tab-roster" class="side-tab" type="button" role="tab" data-tab="roster" aria-selected="false" tabindex="-1" aria-controls="pane-roster">Roster</button>
+        <button id="side-tab-activity" class="side-tab" type="button" role="tab" data-tab="activity" aria-selected="false" tabindex="-1" aria-controls="pane-activity">Activity</button>
+      </div>
+      <section id="pane-chat" class="pane chat" role="tabpanel" aria-labelledby="side-tab-chat">
+        <div class="chat-top">
+          <!-- One row (ARG-075, ARG-083): the active session's name, its Handler menu, Start and status note, the running count and Add. The session tabs are the stack below. -->
+          <div class="proj-row" id="proj-row" hidden>
+            <div class="chat-head" id="chat-head">
+              <span id="chat-dot" class="console-dot" aria-hidden="true"></span>
+              <b id="chat-title" class="chat-title">Handler</b>
+              <button id="chat-menu-btn" type="button" class="chat-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Handler menu" title="Handler menu" hidden>▾</button>
+              <button id="chat-start" type="button" class="chat-start" hidden>Start</button>
+              <span id="chat-note" class="chat-note"></span>
+            </div>
+            <span id="project-count" class="proj-count" role="status"></span>
+            <button id="add-project" type="button" class="proj-add" aria-haspopup="menu" aria-expanded="false" aria-controls="add-project-menu" aria-label="Add project" title="Add project">+ Add</button>
+          </div>
+          <div id="add-project-menu" class="console-menu add-menu" role="menu" aria-label="Add project" hidden>
+            <button type="button" role="menuitem" data-act="new">New session</button>
+            <button type="button" role="menuitem" data-act="resume">Resume</button>
+            <button type="button" role="menuitem" data-act="closed" hidden>Closed tabs</button>
+          </div>
+          <div id="add-project-panel" class="add-panel" hidden></div>
+        </div>
+        <div id="chat-off" class="chat-off" role="status">Connecting to the Wire…</div>
+        <div id="project-empty" class="chat-off project-empty" hidden>
+          <p>No project yet. Each project gets its own Handler. Add one to begin.</p>
+          <div class="proj-empty-actions">
+            <button type="button" data-act="new">New session</button>
+            <button type="button" data-act="resume">Resume</button>
+          </div>
+        </div>
+        <p id="stack-empty" class="chat-off stack-empty" hidden>No open session tabs. Running Handlers open here on their own; use + Add to start, resume or reopen one.</p>
+        <!-- Stacked session tabs (ARG-083): every open session is a narrow vertical spine; the active one is expanded right after its spine. -->
+        <div id="session-stack" class="session-stack" hidden>
+        <div id="project-switcher" class="project-switcher" role="tablist" aria-label="Sessions"></div>
+        <div id="session-main" class="session-main" role="tabpanel" aria-labelledby="chat-title">
+        <div id="chat-host" class="console-host" hidden></div>
+        <div id="chat-lower" class="chat-lower">
+          <!-- status line: Idle / Sent / Handler working / Done. Only the label is aria-live (the ticking seconds are not) -->
+          <div id="it-status" class="it-status" data-s="idle">
+            <span class="dot" aria-hidden="true"></span><span class="spin" aria-hidden="true"></span>
+            <span id="it-label" class="label" role="status" aria-live="polite">Idle</span>
+            <span id="it-elapsed" class="elapsed"></span>
+            <span id="it-hint" class="it-hint" role="status" aria-live="polite" hidden></span>
+            <button id="it-sent-toggle" type="button" class="it-link" aria-controls="it-sent" aria-expanded="false" hidden>Show what was sent</button>
+            <span class="spacer"></span>
+            <span id="it-queued" class="queued" hidden></span>
+            <button id="it-qsend" type="button" hidden>Send</button>
+            <button id="it-qclear" type="button" hidden>Discard</button>
+            <button id="it-stop" type="button" class="it-stop" aria-label="Stop the Handler" title="Stop (sends Esc to the Handler)" hidden>Stop</button>
+          </div>
+          <div class="it-sentrow"><pre id="it-sent" class="it-sent" aria-label="Last message as the Handler receives it" hidden></pre></div>
+          <!-- hidden while nothing is open (issues-tray.js); the Chat tab then carries no count either -->
+          <section id="it-section" class="issues" aria-label="Issues" hidden>
+            <button id="it-head" type="button" class="it-head" aria-expanded="true" aria-controls="it-body"><span class="chev" aria-hidden="true">&#9656;</span> <span id="it-head-text">Open issues (0)</span></button>
+            <div id="it-body" class="it-body">
+              <div id="it-batch" class="it-batch" role="group" aria-label="Batch actions" hidden><span id="it-batch-n"></span></div>
+              <div id="it-cards" class="it-cards"></div>
+              <div id="it-done" class="it-done"></div>
+            </div>
+          </section>
+        </div>
+        <form id="console-bar" class="console-bar" autocomplete="off" hidden><div id="it-chips" class="it-chips" aria-label="Attached issues"></div></form>
+        </div>
+        </div>
+      </section>
+      <section id="pane-roster" class="pane pane-roster" role="tabpanel" aria-labelledby="side-tab-roster" hidden>
+        <div id="roster-box" class="roster-box">
+          <div id="roster-team" class="team-ctl office" aria-label="Team"></div>
+          <div id="roster" class="roster"></div>
+        </div>
+      </section>
+      <!-- Activity tab (ARG-075; was the "Technical activity" disclosure under the office): raw Wire events, seen only when this tab is chosen -->
+      <section id="pane-activity" class="pane pane-activity" role="tabpanel" aria-labelledby="side-tab-activity" hidden>
+        <section id="wire" class="wire" aria-label="The Wire">
+          <div class="wire-head">
+            <h2 class="wire-title"><span id="tech-label">Technical activity (0 events)</span></h2>
+            <span id="wire-info-wrap" class="wire-info-wrap">
+              <button id="wire-info" type="button" class="wire-info" aria-label="About the Wire" aria-describedby="wire-info-tip" aria-expanded="false"><span class="ico" data-icon="info" aria-hidden="true"></span></button>
+              <span id="wire-info-tip" class="wire-tip" role="tooltip" hidden>The live event feed. Hook events from Claude Code sessions (prompts, tool calls, briefings, Clearance requests) arrive here from every session on this machine, and they drive the agents in the room. Newest at the top. Local only and read-only.</span>
+            </span>
+          </div>
+          <!-- Polite live region, additions only. main.js turns aria-live on once the list is filled (and off again while a snapshot replays or the tab opens). -->
+          <ol id="ticker" class="ticker" aria-label="Wire events" aria-live="off" aria-relevant="additions" tabindex="0"></ol>
+        </section>
+      </section>
+      <div id="console-toast" class="console-toast" role="status" aria-live="polite" hidden></div>
+    </aside>
+
+    <section id="view-projects" class="page page-wide" aria-labelledby="page-projects-h" hidden>
+      <div class="page-in">
+        <div class="page-top">
+          <h2 id="page-projects-h" class="page-h">Projects</h2>
+          <button id="work" type="button" class="work-btn" title="Work Registry: tasks, branches, handoffs and audit findings per project" aria-pressed="false" aria-expanded="false"><span class="ico" data-icon="briefcase" aria-hidden="true"></span> Branches and handoffs</button>
+        </div>
+        <div id="pj-index" class="pj-index">
+          <p class="page-lead">What we are building. The board and mission files in the Dossier stay the source of truth.</p>
+          <p id="pj-state" class="rp-notice pj-state" role="status" hidden></p>
+          <section id="pj-notes" class="mb-warnings" aria-label="Skipped or unreadable dossier files" hidden></section>
+          <ul id="pj-list" class="pj-list" aria-label="Projects"></ul>
+        </div>
+        <div id="pj-detail" class="pj-detail" hidden>
+          <nav class="pj-crumbs" aria-label="Breadcrumb"><a href="#projects">All projects</a> <span aria-hidden="true">/</span> <h3 id="pj-title" class="pj-title" tabindex="-1"></h3></nav>
+          <div id="pj-board" class="pj-board"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-missions" class="page page-wide page-cols" aria-labelledby="page-missions-h" hidden>
+      <div class="page-in">
+        <div class="page-top">
+          <h2 id="page-missions-h" class="page-h">Missions</h2>
+          <nav class="sub-nav" aria-label="Mission views">
+            <a id="ms-nav-list" href="#missions">Mission files</a>
+            <a id="ms-nav-live" href="#missions/live">Live board</a>
+          </nav>
+        </div>
+        <div id="ms-index" class="pj-index">
+          <p class="page-lead">What work is being executed, from every project's mission files.</p>
+          <p id="ms-state" class="rp-notice pj-state" role="status" hidden></p>
+          <section id="ms-notes" class="mb-warnings" aria-label="Skipped or unreadable dossier files" hidden></section>
+          <div id="ms-groups" class="ms-groups"></div>
+        </div>
+        <div id="ms-detail" class="pj-detail" hidden>
+          <nav class="pj-crumbs" aria-label="Mission breadcrumb"><a href="#missions">All missions</a> <span aria-hidden="true">/</span> <h3 id="ms-title" class="pj-title" tabindex="-1"></h3> <a id="ms-project" href="#projects">Project board</a></nav>
+          <div id="ms-mission" class="pj-board"></div>
+        </div>
+        <div id="ms-live" class="ms-live" hidden>
+          <p class="page-lead">The operative missions seen live on the Wire in this tab. These cards are not the mission files.</p>
+          <section id="kanban" class="kanban" aria-label="Kanban board" aria-describedby="kanban-scope kanban-elsewhere" hidden>
+            <header><h2>LIVE BOARD</h2><span id="kanban-scope" class="kb-scope" hidden></span><span id="kanban-elsewhere" class="kb-scope kb-elsewhere" hidden></span><span class="kb-hint">One card per mission. Cards move on their own; Dismiss is yours.</span></header>
+            <div id="kanban-cols" class="kb-cols"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-agents" class="page" aria-labelledby="page-agents-h" hidden>
+      <div class="page-in page-broad">
+        <h2 id="page-agents-h" class="page-h">Agents</h2>
+        <p class="page-lead">Who is working. Mission facts come from the mission files and live facts from the Wire; a live session is not matched to a mission.</p>
+        <p id="ag-state" class="rp-notice pj-state" role="status" hidden></p>
+        <ul id="ag-list" class="ag-list" aria-label="Agents"></ul>
+        <h3 class="rp-h">Roster and team</h3>
+        <div id="agents-host" class="agents-host"></div>
+      </div>
+    </section>
+
+    <section id="view-inbox" class="page page-wide page-cols" aria-labelledby="page-inbox-h" hidden>
+      <div class="page-in">
+        <h2 id="page-inbox-h" class="page-h">Inbox</h2>
+        <p class="page-lead">What Argent needs from you. Nothing is answered or approved from this page: each button opens the place where the thing is handled.</p>
+        <div id="inbox-actions" class="inbox-actions"></div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="page" aria-labelledby="page-settings-h" hidden>
+      <div class="page-in">
+        <h2 id="page-settings-h" class="page-h">Settings</h2>
+        <fieldset class="card set">
+          <legend>General</legend>
+          <label><input id="tac-auto" type="checkbox"> Auto-enter Tactical Ops when a Handler delegates</label>
+        </fieldset>
+        <fieldset class="card set">
+          <legend>Agents</legend>
+          <label title="Idle agents practise at the Range, or play pickleball 1v1 while others work"><input id="range-on" type="checkbox"> Training Range and pickleball</label>
+          <label>Idle after
+            <select id="range-idle"><option value="10">10 s</option><option value="20">20 s</option><option value="60">60 s</option></select>
+          </label>
+          <p>Add or remove team members on the <a href="#agents">Agents page</a>.</p>
+        </fieldset>
+        <fieldset class="card set">
+          <legend>Appearance</legend>
+          <label title="Seven off-duty staff keep the office lively while no agent works, and working agents swap short bubbles. Decoration only: they are not agents"><input id="life-on" type="checkbox"> Office life (idle staff)</label>
+          <label title="Stops the Lounge chat and this panel only. The Wire keeps fetching headlines unless it was started with ARGENT_NEWS=0"><input id="news-on" type="checkbox"> Lobby news (agents on a break chat about headlines)</label>
+        </fieldset>
+        <div class="card">
+          <h3>Notifications</h3>
+          <p>One sound, and only when an agent asks for Clearance. The bell button in the header turns it on or off; it is off each time the page loads. Other events make no sound: the Inbox count shows what needs you.</p>
+        </div>
+        <div class="card">
+          <h3>Integrations / Accounts</h3>
+          <p>Claude Code and Codex: login status, usage limits, log in and out.</p>
+          <button id="accounts" type="button" title="Claude Code and Codex: login status, usage limits, log in and out" aria-pressed="false" aria-expanded="false">Accounts</button>
+        </div>
+        <div class="card">
+          <h3>Wire</h3>
+          <p>The local server behind this page. Its status badge is in the header.</p>
+          <button id="console-stop" type="button" class="console-stop" title="Ends the Handler and every shell, then the Wire exits" hidden>Stop the Wire</button>
+          <small id="console-reason" class="console-reason" hidden></small>
+        </div>
+        <div class="card">
+          <h3>Developer / More</h3>
+          <p>Demo plays a recorded run in this tab only. News shows the headlines the Lounge chats about.</p>
+          <div class="card-row">
+            <button id="demo" type="button" title="Play a recorded dead drop in this tab only">▶ Demo</button>
+            <button id="news" type="button" title="Lobby news: the headlines the Lounge chats about. Turning it off stops the chat and this panel only; the Wire keeps fetching unless ARGENT_NEWS=0" aria-pressed="true" aria-expanded="false">News</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="detail" class="tac-detail" role="dialog" aria-modal="true" aria-labelledby="detail-h" hidden>
+      <header><h2 id="detail-h"></h2><span id="detail-status" class="chip"></span></header>
+      <p id="detail-meta" class="dt-meta"></p>
+      <h3>Report</h3><pre id="detail-report" class="dt-report"></pre>
+      <h3>Issues</h3><ul id="detail-issues"></ul>
+      <h3>Concerns</h3><ul id="detail-concerns"></ul>
+      <h3>Timeline</h3><ol id="detail-timeline"></ol>
+      <footer><button id="detail-deploy" type="button">Dismiss</button><button id="detail-close" type="button">Close</button></footer>
+    </div>
+  </main>
+
+  <!-- Briefing pop-up (ARG-083; was the Briefing side tab): opens once per app load, the header's Briefing button opens it again -->
+  <div id="briefing-dlg" class="ns-overlay brief-overlay" hidden>
+    <div id="briefing-card" class="ns-card brief-card" role="dialog" aria-modal="true" aria-labelledby="briefing-h">
+      <header class="acc-head">
+        <h2 id="briefing-h">HANDLER BRIEFING</h2>
+        <button id="briefing-close" type="button" class="acc-close">Close</button>
+      </header>
+      <div class="brief-body">
+        <div class="brief-top">
+          <label class="brief-pick">Project <select id="brief-project"><option value="">Follow automatically</option></select></label>
+          <p id="brief-why" class="rp-sub"></p>
+        </div>
+        <div id="briefing" class="briefing"><p class="rp-sub">Reading the Dossier…</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

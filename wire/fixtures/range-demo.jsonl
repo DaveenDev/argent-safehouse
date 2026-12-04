@@ -1,0 +1,17 @@
+{"at":0,"event":"SessionStart","session":"r1","project":"api"}
+{"at":500,"event":"SessionStart","session":"r2","project":"web"}
+{"at":800,"event":"UserPromptSubmit","session":"r1","project":"api"}
+{"at":1000,"event":"SessionStart","session":"r3","project":"docs"}
+{"at":1500,"event":"UserPromptSubmit","session":"r2","project":"web"}
+{"at":2000,"event":"PreToolUse","session":"r1","project":"api","tool":"Read","target":"api/server.js"}
+{"at":2000,"event":"UserPromptSubmit","session":"r3","project":"docs"}
+{"at":3000,"event":"PostToolUse","session":"r1","project":"api","tool":"Read","target":"api/server.js"}
+{"at":3000,"event":"PreToolUse","session":"r2","project":"web","tool":"Edit","target":"web/app.js"}
+{"at":3500,"event":"PreToolUse","session":"r3","project":"docs","tool":"Bash","target":"ls docs"}
+{"at":4500,"event":"PostToolUse","session":"r2","project":"web","tool":"Edit","target":"web/app.js"}
+{"at":5000,"event":"PostToolUse","session":"r3","project":"docs","tool":"Bash","target":"ls docs"}
+{"at":6000,"event":"Stop","session":"r1","project":"api"}
+{"at":8000,"event":"Stop","session":"r2","project":"web"}
+{"at":9000,"event":"Stop","session":"r3","project":"docs"}
+{"at":48000,"event":"UserPromptSubmit","session":"r2","project":"web"}
+{"at":79000,"event":"Notification","session":"r3","project":"docs","note":"needs permission to run npm install"}

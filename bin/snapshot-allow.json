@@ -1,0 +1,27 @@
+[
+  {
+    "path": "tests/accounts.test.mjs",
+    "match": ["sk-ant-PLANTED", "-SECRET-0123456789"],
+    "why": "fake key planted in a redaction test"
+  },
+  {
+    "path": "tests/argent-export.test.mjs",
+    "match": ["sk-abcdefghijkl", "mnopqrstuvwxyz0123456789"],
+    "why": "fake key the export test must see removed"
+  },
+  {
+    "path": "tests/argent-export.test.mjs",
+    "match": ["ghp_ABCDEFGHIJKL", "MNOPQRSTUVWXYZ0123456789"],
+    "why": "fake token the export test must see removed"
+  },
+  {
+    "path": "tests/report.test.mjs",
+    "match": ["sk-ant-api03-FAKEKEY", "1234567890abcdefXYZ"],
+    "why": "fake key in a report redaction test"
+  },
+  {
+    "path": "tests/wire.test.mjs",
+    "match": ["ghp_a1b2c3d4e5f6g7h8", "i9j0k1l2m3n4o5p6q7r8"],
+    "why": "fake token in a command-scrubbing test"
+  }
+]

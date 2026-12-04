@@ -1,0 +1,17 @@
+logs/
+.argent-token
+.omc/
+node_modules/
+.argent-console.json
+handler-todo.json
+handler-todo.json.bak
+handler-todo.json.*.tmp
+.claude/launch.json
+archive/
+.omc/
+.plans/
+desktop/.stage/
+desktop/dist/
+# dossier write locks (bin/file-lock.mjs)
+.board.md.lock
+.M-*.md.lock

@@ -1,0 +1,185 @@
+{
+  "_comment": "Ops Room floor plan, modelled on the reference office render. Tile units (16 px). Later wall rects override earlier ones. Seats/spots: face = d|u|l|r, dx = render offset in tiles.",
+  "tile": 16,
+  "width": 48,
+  "height": 34,
+
+  "floors": [
+    { "x": 1,  "y": 1,  "w": 46, "h": 32, "type": "carpet" },
+    { "x": 15, "y": 21, "w": 14, "h": 12, "type": "carpet_dark" },
+    { "x": 1,  "y": 1,  "w": 12, "h": 8,  "type": "carpet_dark" },
+    { "x": 1,  "y": 10, "w": 10, "h": 7,  "type": "carpet_dark" },
+    { "x": 16, "y": 1,  "w": 13, "h": 8,  "type": "wood" },
+    { "x": 32, "y": 3,  "w": 10, "h": 5,  "type": "rug" },
+    { "x": 1,  "y": 22, "w": 13, "h": 11, "type": "marble" }
+  ],
+
+  "walls": [
+    { "x": 0,  "y": 0,  "w": 48, "h": 1,  "type": "wall" },
+    { "x": 29, "y": 0,  "w": 18, "h": 1,  "type": "window" },
+    { "x": 0,  "y": 0,  "w": 1,  "h": 34, "type": "wall" },
+    { "x": 47, "y": 0,  "w": 1,  "h": 34, "type": "wall" },
+    { "x": 47, "y": 1,  "w": 1,  "h": 28, "type": "window" },
+    { "x": 0,  "y": 33, "w": 48, "h": 1,  "type": "wall" },
+
+    { "x": 13, "y": 1,  "w": 1,  "h": 9,  "type": "glass" },
+    { "x": 1,  "y": 9,  "w": 12, "h": 1,  "type": "glass" },
+    { "x": 11, "y": 10, "w": 1,  "h": 8,  "type": "glass" },
+    { "x": 1,  "y": 17, "w": 10, "h": 1,  "type": "glass" },
+    { "x": 15, "y": 1,  "w": 1,  "h": 3,  "type": "wall" },
+
+    { "x": 1,  "y": 21, "w": 9,  "h": 1,  "type": "wall" },
+    { "x": 14, "y": 21, "w": 1,  "h": 12, "type": "wall" },
+
+    { "x": 14, "y": 20, "w": 16, "h": 1,  "type": "wall" },
+    { "x": 29, "y": 20, "w": 1,  "h": 13, "type": "wall" }
+  ],
+
+  "doors": [
+    { "x": 13, "y": 7 },
+    { "x": 11, "y": 15 },
+    { "x": 14, "y": 26 },
+    { "x": 27, "y": 20 },
+    { "x": 28, "y": 20 }
+  ],
+
+  "decor": [
+    { "type": "tv",       "x": 5,  "y": 0, "w": 4, "h": 1 },
+    { "type": "elevator", "x": 2,  "y": 21, "w": 2, "h": 1 },
+    { "type": "elevator", "x": 5,  "y": 21, "w": 2, "h": 1 },
+    { "type": "slats",    "x": 7,  "y": 21, "w": 3, "h": 1 }
+  ],
+
+  "furniture": [
+    { "type": "conf_table",   "x": 5,  "y": 4,  "w": 4, "h": 4 },
+    { "type": "plant",        "x": 12, "y": 1 },
+    { "type": "plant",        "x": 1,  "y": 1 },
+
+    { "type": "round_table",  "x": 5,  "y": 12, "w": 2, "h": 2 },
+    { "type": "rack",         "x": 8,  "y": 10, "w": 2, "h": 1 },
+    { "type": "bench",        "x": 1,  "y": 11, "w": 1, "h": 4 },
+    { "type": "plant",        "x": 1,  "y": 16 },
+
+    { "type": "fridge",       "x": 16, "y": 1,  "w": 1, "h": 2 },
+    { "type": "counter",      "x": 17, "y": 1,  "w": 11, "h": 1 },
+    { "type": "island",       "x": 18, "y": 4,  "w": 8, "h": 2 },
+    { "type": "plant",        "x": 28, "y": 1 },
+    { "type": "plant",        "x": 16, "y": 7 },
+
+    { "type": "sofa",         "x": 34, "y": 2,  "w": 6, "h": 1, "walkable": true },
+    { "type": "armchair",     "x": 33, "y": 5,  "walkable": true },
+    { "type": "armchair",     "x": 40, "y": 5,  "walkable": true },
+    { "type": "coffee_table", "x": 36, "y": 5,  "w": 2, "h": 1 },
+    { "type": "pingpong",     "x": 35, "y": 7,  "w": 3, "h": 2 },
+    { "type": "plant",        "x": 30, "y": 1 },
+    { "type": "plant",        "x": 44, "y": 1 },
+    { "type": "plant",        "x": 46, "y": 3 },
+
+    { "type": "planter",      "x": 16, "y": 12, "w": 1, "h": 5 },
+    { "type": "planter",      "x": 29, "y": 10, "w": 1, "h": 5 },
+    { "type": "planter",      "x": 30, "y": 21, "w": 1, "h": 5 },
+    { "type": "planter",      "x": 43, "y": 11, "w": 1, "h": 5 },
+    { "type": "planter",      "x": 43, "y": 20, "w": 1, "h": 5 },
+
+    { "type": "round_table",  "x": 23, "y": 17, "w": 2, "h": 2 },
+    { "type": "round_table",  "x": 37, "y": 15, "w": 2, "h": 2 },
+
+    { "type": "cabinet",      "x": 46, "y": 7,  "w": 1, "h": 7 },
+    { "type": "credenza",     "x": 46, "y": 17, "w": 1, "h": 8 },
+    { "type": "plant",        "x": 46, "y": 26 },
+
+    { "type": "credenza",     "x": 31, "y": 31, "w": 5, "h": 1 },
+    { "type": "shredder",     "x": 45, "y": 30 },
+    { "type": "plant",        "x": 44, "y": 31 },
+
+    { "type": "reception",    "x": 8,  "y": 23, "w": 4, "h": 1 },
+    { "type": "plant",        "x": 12, "y": 23 },
+    { "type": "plant",        "x": 1,  "y": 32 },
+    { "type": "plant",        "x": 13, "y": 32 },
+    { "type": "plant",        "x": 1,  "y": 19 },
+    { "type": "plant",        "x": 15, "y": 31 },
+
+    { "type": "pickleball",   "x": 16, "y": 24, "w": 11, "h": 5, "walkable": true },
+    { "type": "pickle_net",   "x": 21, "y": 24, "w": 1,  "h": 5 },
+
+    { "type": "range_target", "x": 42, "y": 29 },
+    { "type": "range_target", "x": 42, "y": 30 },
+    { "type": "range_target", "x": 42, "y": 31 },
+    { "type": "range_target", "x": 42, "y": 32 },
+    { "type": "backboard",    "x": 43, "y": 29, "w": 1, "h": 4 },
+    { "type": "range_board",  "x": 38, "y": 27, "w": 3, "h": 2 }
+  ],
+
+  "pods": [
+    { "x": 18, "y": 13 },
+    { "x": 32, "y": 11 },
+    { "x": 33, "y": 21 }
+  ],
+
+  "zones": [
+    { "id": "briefing",  "name": "TACTICAL OPS ROOM", "x": 1,  "y": 1,  "w": 12, "h": 8 },
+    { "id": "lab",       "name": "LAB",            "x": 1,  "y": 10, "w": 10, "h": 7 },
+    { "id": "canteen",   "name": "CANTEEN",        "x": 16, "y": 1,  "w": 13, "h": 8 },
+    { "id": "lounge",    "name": "LOUNGE",         "x": 31, "y": 1,  "w": 13, "h": 8 },
+    { "id": "floor",     "name": "OPS FLOOR",      "x": 17, "y": 9,  "w": 25, "h": 11 },
+    { "id": "vault",     "name": "VAULT",          "x": 44, "y": 6,  "w": 3,  "h": 8 },
+    { "id": "shredder",  "name": "SHREDDER",       "x": 44, "y": 28, "w": 3,  "h": 4 },
+    { "id": "clearance", "name": "CLEARANCE DESK", "x": 8,  "y": 22, "w": 5,  "h": 4 },
+    { "id": "entrance",  "name": "ENTRANCE",       "x": 1,  "y": 22, "w": 7,  "h": 3 },
+    { "id": "court",     "name": "PICKLEBALL",     "x": 15, "y": 21, "w": 14, "h": 12 },
+    { "id": "range",     "name": "RANGE",          "x": 36, "y": 29, "w": 8,  "h": 4 }
+  ],
+
+  "spots": {
+    "entrance":  [ { "x": 3, "y": 22, "face": "d", "dx": -0.5 }, { "x": 6, "y": 22, "face": "d", "dx": -0.5 } ],
+    "briefing":  [
+      { "x": 4, "y": 3, "face": "d" }, { "x": 5, "y": 3, "face": "d" }, { "x": 6, "y": 3, "face": "d" }, { "x": 7, "y": 3, "face": "d" }, { "x": 8, "y": 3, "face": "d" }, { "x": 9, "y": 3, "face": "d" },
+      { "x": 4, "y": 8, "face": "u" }, { "x": 5, "y": 8, "face": "u" }, { "x": 6, "y": 8, "face": "u" }, { "x": 7, "y": 8, "face": "u" }, { "x": 8, "y": 8, "face": "u" }, { "x": 9, "y": 8, "face": "u" },
+      { "x": 4, "y": 5, "face": "r" }, { "x": 4, "y": 6, "face": "r" }, { "x": 9, "y": 5, "face": "l" }, { "x": 9, "y": 6, "face": "l" }
+    ],
+    "lab": [
+      { "x": 5, "y": 11, "face": "d" }, { "x": 6, "y": 11, "face": "d" }, { "x": 4, "y": 12, "face": "r" },
+      { "x": 7, "y": 13, "face": "l" }, { "x": 5, "y": 14, "face": "u" }, { "x": 6, "y": 14, "face": "u" },
+      { "x": 2, "y": 12, "face": "l" }, { "x": 2, "y": 13, "face": "l" }
+    ],
+    "vault":     [ { "x": 45, "y": 8, "face": "r" }, { "x": 45, "y": 10, "face": "r" }, { "x": 45, "y": 12, "face": "r" }, { "x": 45, "y": 9, "face": "r" }, { "x": 45, "y": 11, "face": "r" } ],
+    "shredder":  [ { "x": 44, "y": 30, "face": "r" }, { "x": 46, "y": 30, "face": "l" }, { "x": 45, "y": 29, "face": "d" }, { "x": 44, "y": 29, "face": "d" } ],
+    "clearance": [ { "x": 9, "y": 24, "face": "u" }, { "x": 10, "y": 24, "face": "u" }, { "x": 8, "y": 24, "face": "u" }, { "x": 11, "y": 24, "face": "u" }, { "x": 9, "y": 25, "face": "u" }, { "x": 10, "y": 25, "face": "u" } ],
+    "lounge": [
+      { "x": 35, "y": 2, "face": "d" }, { "x": 38, "y": 2, "face": "d" }, { "x": 36, "y": 2, "face": "d" }, { "x": 37, "y": 2, "face": "d" },
+      { "x": 33, "y": 5, "face": "r" }, { "x": 40, "y": 5, "face": "l" }
+    ],
+    "canteen": [
+      { "x": 19, "y": 6, "face": "u" }, { "x": 20, "y": 6, "face": "u" }, { "x": 21, "y": 6, "face": "u" },
+      { "x": 22, "y": 6, "face": "u" }, { "x": 23, "y": 6, "face": "u" }, { "x": 24, "y": 6, "face": "u" }
+    ],
+    "coffee": [
+      { "x": 24, "y": 2, "face": "r" }, { "x": 25, "y": 2, "face": "l" }, { "x": 17, "y": 2, "face": "r" }, { "x": 18, "y": 2, "face": "l" }
+    ],
+    "play": [ { "x": 34, "y": 7, "face": "r" }, { "x": 38, "y": 7, "face": "l" } ],
+    "huddle": [
+      { "x": 28, "y": 18, "face": "r" }, { "x": 30, "y": 18, "face": "l" }, { "x": 29, "y": 17, "face": "d" },
+      { "x": 29, "y": 19, "face": "u" }, { "x": 30, "y": 17, "face": "l" }
+    ],
+    "range": [
+      { "x": 38, "y": 29, "face": "r" }, { "x": 38, "y": 30, "face": "r" }, { "x": 38, "y": 31, "face": "r" }, { "x": 38, "y": 32, "face": "r" }
+    ],
+    "range_pick": [
+      { "x": 41, "y": 29, "face": "r" }, { "x": 41, "y": 30, "face": "r" }, { "x": 41, "y": 31, "face": "r" }, { "x": 41, "y": 32, "face": "r" }
+    ],
+    "range_watch": [
+      { "x": 36, "y": 29, "face": "r" }, { "x": 36, "y": 30, "face": "r" }, { "x": 36, "y": 31, "face": "r" }, { "x": 36, "y": 32, "face": "r" },
+      { "x": 37, "y": 29, "face": "r" }, { "x": 37, "y": 32, "face": "r" }, { "x": 37, "y": 30, "face": "r" }, { "x": 37, "y": 31, "face": "r" }
+    ],
+    "pickle_1v1": [
+      { "x": 17, "y": 26, "face": "r" }, { "x": 25, "y": 26, "face": "l" }
+    ],
+    "pickle_2v2": [
+      { "x": 17, "y": 25, "face": "r" }, { "x": 17, "y": 27, "face": "r" }, { "x": 25, "y": 25, "face": "l" }, { "x": 25, "y": 27, "face": "l" }
+    ],
+    "touchdown": [
+      { "x": 22, "y": 17, "face": "r" }, { "x": 25, "y": 18, "face": "l" }, { "x": 23, "y": 19, "face": "u" }, { "x": 24, "y": 16, "face": "d" },
+      { "x": 36, "y": 15, "face": "r" }, { "x": 39, "y": 16, "face": "l" }, { "x": 37, "y": 17, "face": "u" }, { "x": 38, "y": 14, "face": "d" }
+    ]
+  }
+}

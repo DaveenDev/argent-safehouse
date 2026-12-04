@@ -1,0 +1,13 @@
+{
+  "name": "argent-tauri-shell-spike",
+  "version": "0.0.1",
+  "private": true,
+  "description": "M-032 spike: minimal Tauri v2 shell that loads the running Wire URL. Not shipped.",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "argent-tauri-shell"
+version = "0.0.1"
+description = "M-032 spike: Tauri v2 window on the running Wire"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

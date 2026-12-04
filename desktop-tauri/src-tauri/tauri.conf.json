@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Argent Safehouse",
+  "version": "1.0.0",
+  "identifier": "dev.argent.safehouse",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "../../brand/icons/32x32.png",
+      "../../brand/icons/128x128.png",
+      "../../brand/icons/128x128@2x.png",
+      "../../brand/icons/icon.ico",
+      "../../brand/icons/icon.png"
+    ]
+  }
+}

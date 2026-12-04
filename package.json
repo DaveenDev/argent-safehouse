@@ -1,0 +1,45 @@
+{
+  "name": "argent-safehouse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first HQ for a team of Claude Code agents, shown as a 2D spy office.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaveenDev/argent-safehouse.git"
+  },
+  "type": "module",
+  "bin": {
+    "argent": "bin/argent.mjs"
+  },
+  "optionalDependencies": {
+    "node-pty": "1.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node wire/server.mjs",
+    "launch": "node bin/launch.mjs",
+    "doctor": "node bin/doctor.mjs",
+    "desktop:install": "npm --prefix desktop install",
+    "desktop": "npm --prefix desktop start",
+    "desktop:pack": "npm --prefix desktop run pack",
+    "desktop:dist": "npm --prefix desktop run dist",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File bin/shortcut.ps1",
+    "replay": "node wire/replay.mjs",
+    "snapshot": "node bin/snapshot.mjs",
+    "todo": "node bin/todo.mjs",
+    "work": "node bin/work.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "install-hooks": "node bin/install.mjs",
+    "uninstall-hooks": "node bin/install.mjs --uninstall"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0"
+  },
+  "allowScripts": {
+    "node-pty@1.1.0": true
+  }
+}
